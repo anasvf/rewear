@@ -11,10 +11,9 @@ import DressArt from "@/components/DressArt";
 
 const fmt = (iso: string) => new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 function OrderContent() {
+  const id = useSearchParams().get("id") ?? "";
   const [o, setO] = useState<Order | null | undefined>(undefined);
-  const sp = useSearchParams();
-  const id = sp.get("id") ?? "";
-  const isNew = sp.get("new") === "1";
+  const isNew = useSearchParams().get("new") === "1";
   useEffect(() => setO(getOrder(id) ?? null), [id]);
   useEffect(() => { if (isNew && o) play("success"); }, [isNew, Boolean(o)]); // eslint-disable-line react-hooks/exhaustive-deps
   if (o === undefined) return <main className="p-10 text-center">Loading…</main>;

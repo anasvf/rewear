@@ -37,12 +37,12 @@ export default function Sell() {
     setBusy(true);
     const urls: string[] = []; const folder = `${user!.id}/${crypto.randomUUID()}`;
     for (const [i, x] of files.entries()) { if (!x) continue;
-      const path = `${folder}/${i}-${x.name.replace(/[^\\w.]/g, "_")}`;
+      const path = `${folder}/${i}-${x.name.replace(/[^\w.]/g, "_")}`;
       const { error } = await supabase!.storage.from("product-images").upload(path, x, { contentType: x.type });
       if (error) { setBusy(false); return setMsg(`Upload failed: ${error.message}`); }
       urls.push(supabase!.storage.from("product-images").getPublicUrl(path).data.publicUrl); }
     let videoUrl: string | null = null;
-    if (video) { const vp = `${folder}/video-${video.name.replace(/[^\\w.]/g, "_")}`; const vu = await supabase!.storage.from("product-videos").upload(vp, video, { contentType: video.type });
+    if (video) { const vp = `${folder}/video-${video.name.replace(/[^\w.]/g, "_")}`; const vu = await supabase!.storage.from("product-videos").upload(vp, video, { contentType: video.type });
       if (vu.error) { setBusy(false); return setMsg(`Video upload failed: ${vu.error.message}`); } videoUrl = supabase!.storage.from("product-videos").getPublicUrl(vp).data.publicUrl; }
     const { data, error } = await supabase!.from("products").insert({ seller_id: user!.id, status: "pending", title: f.title.trim(), brand: f.brand.trim(), category: f.category, size: f.size, colour: f.colour,
       price, original_price: f.original ? Number(f.original) : null, grade: f.grade, times_worn: Number(f.worn) || 0, fabric: f.fabric, location: f.location, defects: f.defects, image_urls: urls, video_url: videoUrl, seller_name: profile!.full_name }).select("id").single();

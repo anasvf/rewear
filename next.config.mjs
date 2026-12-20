@@ -1,7 +1,6 @@
 /** @type {import('next').NextConfig} */
 const isGitHubPages = process.env.GITHUB_PAGES === "true";
 const repoBase = isGitHubPages ? "/rewear" : "";
-
 export default {
   output: "export",
   trailingSlash: true,
