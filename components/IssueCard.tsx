@@ -22,7 +22,7 @@ export default function IssueCard({ order }: { order: Order }) {
   const box = "mt-6 rounded-2xl bg-cream p-4 text-sm";
 
   if (!supabase) return <div className={box}>Issue reporting needs Supabase to be connected.</div>;
-  if (!user) return <div className={box}>Something wrong with your dress? <Link className="text-forest underline" href={`/login?next=/order%3Fid%3D${order.id}`}>Log in</Link> to report an issue.</div>;
+  if (!user) return <div className={box}>Something wrong with your dress? <Link className="text-forest underline" href={`/login?next=${encodeURIComponent(`/orders/view?id=${order.id}`)}`}>Log in</Link> to report an issue.</div>;
   if (rep === undefined) return null;
   if (rep) { const s = RSTATUS[rep.status]; return (
     <div className={box} aria-live="polite"><p className="font-medium">Your issue report: {s.label}</p><p className="mt-1 text-ink/70">{s.desc}</p>

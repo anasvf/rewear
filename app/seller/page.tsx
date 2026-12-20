@@ -46,9 +46,9 @@ export default function Seller() {
       <ul className="mt-4 space-y-3">{rows?.map(r => (
         <li key={r.id} className="flex items-center gap-4 rounded-3xl bg-paper p-4 shadow-soft">
           <div className="h-20 w-16 shrink-0 overflow-hidden rounded-xl bg-cream">{r.image_urls[0] && <img src={r.image_urls[0]} alt="" className="h-full w-full object-cover" />}</div>
-          <div className="min-w-0 flex-1"><Link href={`/product?id=${r.id}`} className="block truncate font-serif text-lg">{r.title}</Link><p className="text-sm text-ink/60">{inr(r.price)} · <span className={`rounded-full px-2 py-0.5 text-xs ${r.status === "rejected" ? "bg-blush" : "bg-sage"}`}>{LABEL[r.status] ?? r.status}</span></p>{r.status === "rejected" && r.review_note && <p className="mt-1 text-sm">Note from reviewer: {r.review_note}</p>}</div>
+          <div className="min-w-0 flex-1"><Link href={`/product?id=${encodeURIComponent(r.id)}`} className="block truncate font-serif text-lg">{r.title}</Link><p className="text-sm text-ink/60">{inr(r.price)} · <span className={`rounded-full px-2 py-0.5 text-xs ${r.status === "rejected" ? "bg-blush" : "bg-sage"}`}>{LABEL[r.status] ?? r.status}</span></p>{r.status === "rejected" && r.review_note && <p className="mt-1 text-sm">Note from reviewer: {r.review_note}</p>}</div>
           <div className="flex gap-2 text-sm">
-            {r.status !== "sold" && <Link href={`/seller/edit?id=${r.id}`} className="rounded-full border border-forest px-3 py-1.5 text-forest">Edit</Link>}
+            {r.status !== "sold" && <Link href={`/seller/edit?id=${encodeURIComponent(r.id)}`} className="rounded-full border border-forest px-3 py-1.5 text-forest">Edit</Link>}
             {r.status === "active" && <button onClick={() => setStatus(r.id, "sold")} className="rounded-full border border-forest px-3 py-1.5 text-forest">Mark sold</button>}
             {r.status === "sold" && <button onClick={() => setStatus(r.id, "pending")} className="rounded-full border border-forest px-3 py-1.5 text-forest">Relist</button>}
             <button onClick={() => { if (confirm("Remove this listing?")) setStatus(r.id, "removed"); }} className="rounded-full px-3 py-1.5 text-ink/60 hover:bg-blush">Remove</button>

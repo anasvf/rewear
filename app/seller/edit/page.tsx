@@ -1,16 +1,15 @@
 "use client";
-import { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/components/AuthProvider";
 import { categories } from "@/lib/sample-data";
 const inp = "w-full rounded-xl bg-paper px-3 py-2 text-sm";
 function EditContent() {
-  const id = useSearchParams().get("id") ?? "";
   const r = useRouter(); const { user, ready } = useAuth();
+  const id = useSearchParams().get("id") ?? "";
   const [row, setRow] = useState<any | null | undefined>(undefined); const [f, setF] = useState<any>({}); const [imgs, setImgs] = useState<string[]>([]);
   const [add, setAdd] = useState<File[]>([]); const [msg, setMsg] = useState(""); const [busy, setBusy] = useState(false);
   useEffect(() => { if (!supabase || !user) return;
@@ -28,7 +27,7 @@ function EditContent() {
     if (add.some(x => !["image/jpeg", "image/png", "image/webp"].includes(x.type) || x.size > 5 * 1024 * 1024)) return setMsg("New photos must be JPG, PNG or WebP under 5 MB.");
     if (imgs.length + add.length < 6) return setMsg("Keep at least 6 photos on the listing.");
     setBusy(true); const urls = [...imgs];
-    for (const x of add) { const p = `${user!.id}/${crypto.randomUUID()}/add-${x.name.replace(/[^\w.]/g, "_")}`;
+    for (const x of add) { const p = `${user!.id}/${crypto.randomUUID()}/add-${x.name.replace(/[^\\w.]/g, "_")}`;
       const { error } = await supabase!.storage.from("product-images").upload(p, x, { contentType: x.type });
       if (error) { setBusy(false); return setMsg(`Upload failed: ${error.message}`); } urls.push(supabase!.storage.from("product-images").getPublicUrl(p).data.publicUrl); }
     const { error } = await supabase!.from("products").update({ title: f.title.trim(), brand: f.brand.trim(), category: f.category, size: f.size, colour: f.colour, price, original_price: f.original ? Number(f.original) : null,
@@ -62,7 +61,6 @@ function EditContent() {
     </main>);
 }
 
-
 export default function Edit() {
-  return <Suspense fallback={<main className="p-10 text-center">Loading…</main>}><EditContent /></Suspense>;
+  return <Suspense fallback={<main className="p-10">Loading listing…</main>}><EditContent /></Suspense>;
 }

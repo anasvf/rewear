@@ -1,10 +1,12 @@
 "use client";
 import Link from "next/link";
-import { Package, ShoppingBag, Search, User } from "lucide-react";
+import { Volume2, VolumeX, Package, ShoppingBag, Search, User } from "lucide-react";
 import { useAuth } from "./AuthProvider";
+import { useSound } from "./Providers";
 const tabs = ["Casual Dresses","Party Wear","Traditional Wear","Sarees","Gowns","Wedding Wear","Office Wear","Loungewear and Nightwear","Co-ord Sets"];
 export default function Header() {
   const { user, signOut } = useAuth();
+  const { muted, toggle } = useSound();
   return (
     <header className="sticky top-0 z-30 bg-paper/95 backdrop-blur">
       <div className="bg-forest-dark text-xs text-cream">
@@ -21,6 +23,7 @@ export default function Header() {
             <input name="q" placeholder="Search dresses, brands and more" aria-label="Search" className="w-full rounded-full bg-cream py-2 pl-10 pr-3 text-sm" />
           </form>
           <div className="ml-auto flex items-center gap-4 text-sm">
+            <button data-sound="none" onClick={toggle} aria-label={muted ? "Turn sound on" : "Turn sound off"} aria-pressed={!muted} className="grid h-8 w-8 place-items-center rounded-full hover:bg-sage">{muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>
             {user ? <button onClick={signOut} className="flex items-center gap-1"><User size={18} /><span className="hidden lg:inline">Log out</span></button> : <Link href="/login" className="flex items-center gap-1"><User size={18} /><span className="hidden lg:inline">Log in</span></Link>}
             <Link href="/orders" className="flex items-center gap-1"><Package size={18} /><span className="hidden lg:inline">Orders</span></Link>
             <Link href="/shop" className="flex items-center gap-1"><ShoppingBag size={18} /><span className="hidden lg:inline">Cart</span></Link>

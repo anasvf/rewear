@@ -1,7 +1,6 @@
 "use client";
-import { Suspense } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ShieldCheck } from "lucide-react";
 import { getProduct, Product } from "@/lib/sample-data";
@@ -11,8 +10,8 @@ import DressArt from "@/components/DressArt";
 
 const inp = "w-full rounded-xl bg-paper px-3 py-2 text-sm";
 function CheckoutContent() {
-  const id = useSearchParams().get("id") ?? "";
   const r = useRouter();
+  const id = useSearchParams().get("id") ?? "";
   const [p, setP] = useState<Product | null | undefined>(getProduct(id));
   const [a, setA] = useState({ name: "", phone: "", line: "", city: "", state: "", pincode: "" });
   const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
@@ -29,7 +28,7 @@ function CheckoutContent() {
     if (!/^\d{6}$/.test(a.pincode)) return setErr("Enter a 6-digit pincode.");
     setBusy(true);
     // DEV MODE: payment is simulated. Razorpay replaces this step in Stage 4. No card details are collected.
-    setTimeout(() => { const o = createOrder(p!, a); r.push(`/order?id=${o.id}&new=1`); }, 900);
+    setTimeout(() => { const o = createOrder(p!, a); r.push(`/orders/view?id=${encodeURIComponent(o.id)}&new=1`); }, 900);
   }
   const row = (k: string, v: string, bold = false) => <div className={`flex justify-between ${bold ? "border-t border-forest/20 pt-3 text-lg font-semibold" : ""}`}><span>{k}</span><span>{v}</span></div>;
   return (
@@ -66,5 +65,5 @@ function CheckoutContent() {
 
 
 export default function Checkout() {
-  return <Suspense fallback={<main className="p-10 text-center">Loading…</main>}><CheckoutContent /></Suspense>;
+  return <Suspense fallback={<main className="p-10 text-center">Loading checkout…</main>}><CheckoutContent /></Suspense>;
 }

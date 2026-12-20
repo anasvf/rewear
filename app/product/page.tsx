@@ -1,7 +1,6 @@
 "use client";
-import { Suspense } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
 import { ShieldCheck, Star, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { breakdown, inr } from "@/lib/orders";
@@ -11,7 +10,7 @@ import ConditionBadge from "@/components/ConditionBadge";
 import DressArt from "@/components/DressArt";
 
 const shots = ["Full front","Full back","Fabric close-up","Neckline","Sleeves","Zipper and stitching","Defects"];
-function ProductPageContent() {
+function ProductContent() {
   const id = useSearchParams().get("id") ?? "";
   const [p, setP] = useState<Product | null | undefined>(getProduct(id));
   const [active, setActive] = useState(0);
@@ -37,7 +36,7 @@ function ProductPageContent() {
         <div className="mt-3 flex items-center gap-2"><ConditionBadge grade={p.grade} />{p.qualityChecked && <span className="text-sm text-forest">Inspection report attached</span>}</div>
         <p className="mt-2 text-sm text-ink/70">{gradeInfo[p.grade].desc}</p>
         <div className="mt-6 flex gap-3">
-          <Link href={`/checkout?id=${p.id}`} className="flex-1 rounded-full bg-forest py-3 text-center text-cream hover:bg-forest-dark">Buy now</Link>
+          <Link href={`/checkout?id=${encodeURIComponent(p.id)}`} data-sound="whoosh" className="flex-1 rounded-full bg-forest py-3 text-center text-cream hover:bg-forest-dark">Buy now</Link>
           <button className="flex-1 rounded-full border border-forest py-3 text-forest hover:bg-sage">Add to cart</button>
         </div>
         <button className="mt-3 flex items-center gap-2 text-sm text-forest"><MessageCircle size={16} />Ask seller</button>
@@ -55,5 +54,5 @@ function ProductPageContent() {
 
 
 export default function ProductPage() {
-  return <Suspense fallback={<main className="p-10 text-center">Loading…</main>}><ProductPageContent /></Suspense>;
+  return <Suspense fallback={<main className="p-10 text-center">Loading dress…</main>}><ProductContent /></Suspense>;
 }

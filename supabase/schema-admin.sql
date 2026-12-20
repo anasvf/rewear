@@ -1,4 +1,4 @@
--- Run ONCE after schema.sql and schema-seller.sql (SQL Editor > New query > Run)
+-- Run ONCE after schema.sql and schema-seller.sql (SQL Editor > New query > paste > Run)
 create table if not exists public.admins (user_id uuid primary key references auth.users(id) on delete cascade);
 alter table public.admins enable row level security;
 create policy "admin reads self" on public.admins for select to authenticated using (user_id = auth.uid());

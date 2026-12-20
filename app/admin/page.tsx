@@ -65,7 +65,7 @@ function Reports({ log }: { log: Log }) {
     {rows && !rows.length && <p className="rounded-3xl bg-paper p-8 text-center">No issue reports yet.</p>}
     {rows?.map(r => (<article key={r.id} className="rounded-3xl bg-paper p-5 shadow-soft">
       <div className="flex flex-wrap justify-between gap-2"><h2 className="font-serif text-xl">{r.product_title}</h2><span className="rounded-full bg-sage px-3 py-1 text-xs">{RSTATUS[r.status].label}{r.late ? " · late report" : ""}</span></div>
-      <p className="text-sm text-ink/60">Order {r.order_ref} · {r.order_total ? inr(r.order_total) : ""} · {REASONS[r.reason]} · {r.product_id && <Link className="text-forest underline" href={`/product?id=${r.product_id}`}>View original listing</Link>}</p>
+      <p className="text-sm text-ink/60">Order {r.order_ref} · {r.order_total ? inr(r.order_total) : ""} · {REASONS[r.reason]} · {r.product_id && <Link className="text-forest underline" href={`/product?id=${encodeURIComponent(r.product_id)}`}>View original listing</Link>}</p>
       <p className="mt-2 text-sm">{r.description}</p>
       <div className="mt-3 flex flex-wrap gap-2">{urls[r.id]?.map(x => isVideo(x.p) ? <video key={x.p} src={x.u} controls className="h-32 rounded-xl" /> : <a key={x.p} href={x.u} target="_blank" rel="noreferrer"><img src={x.u} alt="Buyer evidence" className="h-32 rounded-xl object-cover" /></a>)}</div>
       {r.admin_note && <p className="mt-2 rounded-xl bg-cream p-3 text-sm">Note: {r.admin_note}</p>}

@@ -4,12 +4,13 @@ import { motion } from "framer-motion";
 import { ShieldCheck, BadgeCheck, Leaf, Camera, PackageCheck, Clock } from "lucide-react";
 import { products, categories } from "@/lib/sample-data";
 import DressArt from "@/components/DressArt";
+import HangingRail from "@/components/HangingRail";
 import CatImage from "@/components/CatImage";
 import ProductCard from "@/components/ProductCard";
 
 const brands = Object.values(products.reduce((a: any, p) => { const o = p.originalPrice ? Math.round((1 - p.price / p.originalPrice) * 100) : 0; const b = a[p.category] ?? { name: p.category, off: 0, count: 0, tint: p.tint }; b.off = Math.max(b.off, o); b.count++; a[p.category] = b; return a; }, {})).slice(0, 4) as { name: string; off: number; count: number; tint: string }[];
 const edits: [string, string][] = [["Cosy loungewear","Loungewear and Nightwear"],["Everyday co-ords","Co-ord Sets"],["Kurti favourites","Kurti and Kurta Sets"],["Work week","Office Wear"],["Weekend hoodies","Western Wear"]];
-const promo = ["Free to list", "Quality checked dresses", "24-hour issue window", "Buyer-protected shopping"];
+const promo = ["Free to list", "Quality checked dresses", "24-hour issue window", "Secure Razorpay payments"];
 const steps = [[Camera,"List with real photos","Sellers upload seven required photos and a short video."],[BadgeCheck,"Checked and verified","Listings are moderated. Quality Checked items are inspected in person."],[PackageCheck,"Sealed and delivered","Every order ships with a seal ID and delivery OTP."],[Clock,"24 hours to report issues","Wrong item or undisclosed damage? Report it with photos."]] as const;
 
 export default function Home() {
@@ -37,6 +38,7 @@ export default function Home() {
         </div>
       </section>
 
+      <HangingRail />
       <section className="mx-auto max-w-7xl px-4 py-8">
         <div className="flex gap-5 overflow-x-auto pb-2">{categories.map((c, i) => (
           <Link key={c} href={`/shop?category=${encodeURIComponent(c)}`} className="w-20 shrink-0 text-center text-xs">
@@ -61,10 +63,10 @@ export default function Home() {
       </section>
 
       {([["Trending dresses", [...products].sort((a,b)=>b.popularity-a.popularity)], ["Recently added", [...products].sort((a,b)=>b.listedOn.localeCompare(a.listedOn))], ["Quality checked", products.filter(p=>p.qualityChecked)]] as const).map(([title, list]) => (
-        <section key={title} className="mx-auto max-w-7xl px-4 py-10">
+        <motion.section key={title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5 }} className="mx-auto max-w-7xl px-4 py-10">
           <h2 className="font-serif text-3xl text-forest">{title}</h2>
           <div className="mt-5 grid grid-cols-2 gap-5 md:grid-cols-4">{list.slice(0,4).map(p => <ProductCard key={p.id} p={p} />)}</div>
-        </section>))}
+        </motion.section>))}
 
       <section id="how" className="mx-auto max-w-7xl px-4 py-14">
         <h2 className="font-serif text-3xl text-forest">How REWEAR works</h2>
