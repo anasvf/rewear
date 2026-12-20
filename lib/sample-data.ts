@@ -20,7 +20,7 @@ const cities = ["Kochi", "Bengaluru", "Kozhikode", "Chennai", "Thrissur", "Malap
 // SAMPLE catalogue for development. Photos in /public/samples are placeholders (see README) and must be replaced before going public.
 const mk = (n: number, title: string, category: string, colour: string, size: string, price: number, original: number, grade: Grade, worn: number, fabric: string, qc: boolean, defects: string[] = []): Product => ({
   id: `s${n}`, title, brand: "Unbranded", category, size, colour, price, originalPrice: original, grade, timesWorn: worn, fabric, location: cities[n % 6], qualityChecked: qc,
-  seller: sellers[n % 4], listedOn: `2026-12-${String(1 + (n % 19)).padStart(2, "0")}`, tint: tints[colour] ?? "#EFE6CF", measurements: m(34 + (n % 4) * 2, 28 + (n % 4) * 2, 36 + (n % 4) * 2, 14, 40, 15), defects, popularity: 50 + ((n * 37) % 50), images: [`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/samples/s${n}.webp`] });
+  seller: sellers[n % 4], listedOn: `2026-12-${String(1 + (n % 19)).padStart(2, "0")}`, tint: tints[colour] ?? "#EFE6CF", measurements: m(34 + (n % 4) * 2, 28 + (n % 4) * 2, 36 + (n % 4) * 2, 14, 40, 15), defects, popularity: 50 + ((n * 37) % 50), images: [1,2,3,4,5,6,9,17,18,19].includes(n) ? [`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/samples/s${n}.webp`] : undefined });
 export const products: Product[] = [
   mk(1, "Ikat print peplum co-ord set", "Co-ord Sets", "Cream", "M", 1150, 2499, "A", 1, "Cotton", true),
   mk(2, "Floral wrap midi dress", "Casual Dresses", "Pink", "S", 990, 2799, "A", 2, "Viscose", false),
