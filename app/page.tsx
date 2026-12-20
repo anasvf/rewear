@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { ShieldCheck, BadgeCheck, Leaf, Camera, PackageCheck, Clock } from "lucide-react";
 import { products, categories } from "@/lib/sample-data";
 import DressArt from "@/components/DressArt";
-import HangingRail from "@/components/HangingRail";
+import { ClothesRail } from "@/components/SwayingDress";
 import CatImage from "@/components/CatImage";
 import ProductCard from "@/components/ProductCard";
 
@@ -38,7 +38,7 @@ export default function Home() {
         </div>
       </section>
 
-      <HangingRail />
+      <ClothesRail />
       <section className="mx-auto max-w-7xl px-4 py-8">
         <div className="flex gap-5 overflow-x-auto pb-2">{categories.map((c, i) => (
           <Link key={c} href={`/shop?category=${encodeURIComponent(c)}`} className="w-20 shrink-0 text-center text-xs">
