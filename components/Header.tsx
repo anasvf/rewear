@@ -16,7 +16,7 @@ export default function Header() {
       <div className="border-b border-forest/10">
         <div className="mx-auto flex max-w-7xl items-center gap-6 px-4 py-3">
           <Link href="/" className="font-serif text-2xl font-semibold tracking-tight text-forest">REWEAR</Link>
-          <form action="/shop" className="relative hidden max-w-xl flex-1 md:block">
+          <form action={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/shop`} className="relative hidden max-w-xl flex-1 md:block">
             <Search size={16} className="absolute left-4 top-2.5 text-ink/50" />
             <input name="q" placeholder="Search dresses, brands and more" aria-label="Search" className="w-full rounded-full bg-cream py-2 pl-10 pr-3 text-sm" />
           </form>
